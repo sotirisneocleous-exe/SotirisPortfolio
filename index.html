@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sotiris — Desktop Portfolio Mockup</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="desktop" class="desktop" aria-label="Desktop portfolio">
+    
+    <!-- Background -->
+    <img class="bg" src="assets/bg.png" alt="Background (replace assets/bg.png)" />
+
+    <div id="characterContainer">
+      <img id="characterSprite" src="assets/character/hover-1.png" alt="">
+    </div>
+
+    <div id="clickFX">
+      <img src="assets/CLICK.svg" alt="click effect">
+    </div>
+
+    <!-- Desktop Icons -->
+    <div class="icons" id="iconsContainer">
+
+      <div class="icon" data-project="slot" style="left:2.6vw; top:0vh" tabindex="0">
+        <img class="icon-img" src="icons/slot.svg" alt="">
+        <div class="icon-label">Slot Machine Interface</div>
+      </div>
+
+      <div class="icon" data-project="shadowbook" style="left:12.4vw; top:17vh" tabindex="0">
+        <img class="icon-img" src="icons/shadowbook.svg" alt="">
+        <div class="icon-label">Shadowbook Website</div>
+      </div>
+
+      <div class="icon" data-project="room" style="left:2.6vw; top:17vh" tabindex="0">
+        <img class="icon-img" src="icons/room.svg" alt="">
+        <div class="icon-label">Immersive Narrative</div>
+      </div>
+
+      <div class="icon" data-project="book" style="left:2.6vw; top:34vh" tabindex="0">
+        <img class="icon-img" src="icons/book.svg" alt="">
+        <div class="icon-label">Printed Publication</div>
+      </div>
+
+      <div class="icon" data-project="motion" style="left:2.6vw; top:51vh" tabindex="0">
+        <img class="icon-img" src="icons/motion.svg" alt="">
+        <div class="icon-label">Stop-Motion Collection</div>
+      </div>
+
+      <div class="icon" data-project="smell" style="left:2.6vw; top:68vh" tabindex="0">
+        <img class="icon-img" src="icons/air.svg" alt=""v>
+        <div class="icon-label">Air Installation</div>
+      </div>
+
+    </div>
+
+    <!-- Layer where windows appear -->
+    <div id="windowLayer" class="window-layer" aria-live="polite"></div>
+    
+    <!-- Profile Template -->
+    <template id="profileTemplate">
+        <div class="profile-popup">
+            <div class="window-bar">
+                <div class="window-title">User Profile</div>
+                <div class="window-controls">
+            </div>
+        </div>
+
+        <div class="profile-content">
+          <div class="profile-photos hero-layout">
+            <img class="hero" src="assets/me-serious.jpeg" alt="">
+            <img class="sticker" src="assets/me-funny.jpeg" alt="">
+          </div>
+        </div>
+
+        <div class="profile-body">
+            <h2>Hey, I'm Sotiris</h2>
+            <p>I am a Cyprus-born artist and graphic design student based in Rotterdam.
+              My work focuses on immersive narratives and experience-driven communication, using motion, sound, print, and even spatial installations to build experiences out of static visuals. I am drawn to contrasts foremost: playful and unsettling, digital and physical, minimal and overwhelming.</p>
+              
+            <p>I approach design with storytelling frameworks, with conceptual development coming first, and aesthetic and atmosphere after.</p>
+            <p>Currently working and developing projects in print, motion, and interactive media — with skills in Adobe Photoshop, InDesign, After Effects, and Premiere Pro, along with Visual Code Studio for coding in HTML/CSS and JavaScript.</p>
+            <h3>Contact:</h3>
+            <p>Instagram: <a href="https://www.instagram.com/s.neocleous" target="_blank">@s.neocleous</a></p>
+              <br>
+            <p>Email: <a href="mailto:sotiris.neocleous@gmail.com">sotiris.neocleous@gmail.com</a></p>
+              <br>
+        </div>
+    </template>
+
+    <!-- Taskbar -->
+    <div id="taskbar" class="taskbar" aria-hidden="true">
+
+      <div class="task-left">
+        <button id="startBtn" class="start-btn">User Profile</button>
+      </div>
+
+      <div class="task-center muted" id="task-center">
+        <!-- Taskbar icons injected by JS -->
+      </div>
+
+      <div class="task-right">
+        <div id="clock">
+          <div id="clock-time"></div>
+          <div id="clock-date"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- <div id="tipsBar" class="tips-bar closed">
+    <div class="tips-header">Tips</div>
+    <div class="tips-body initial">
+      Elevating the experience. Click me💋.
+    </div>
+
+    <div class="tips-body tips-mode">
+      <button class="tip-arrow prev">◀</button>
+      <span class="tip-text">Click the Arrows</span>
+      <button class="tip-arrow next">▶</button>
+    </div>
+  </div> -->
+  <div id="tipsBar" class="tips-bar">
+     <button class="tip-arrow prev">◀</button>
+     <span class="tip-text">Click arrows for some tips💋</span>
+     <button class="tip-arrow next">▶</button>
+  </div>
+  <div id="quickOverview" class="quick-overview hidden">
+  <div class="qo-bar">
+    <span class="qo-title">Quick Overview</span>
+    <button class="qo-close">✕</button>
+  </div>
+
+  <div class="qo-body">
+    <p><strong>What you'll find here:</strong></p>
+    <ul>
+      <li>Interactive interfaces & playful UX</li>
+      <li>Immersive installations & spatial storytelling</li>
+      <li>Printed publications with strong narrative focus</li>
+      <li>Motion, stop-motion & kinetic experiments</li>
+    </ul>
+
+    <p><strong>Tools I actually use:</strong></p>
+    <ul>
+      <li>Photoshop, InDesign, Illustrator</li>
+      <li>HTML / CSS / JavaScript</li>
+      <li>Premiere Pro & After Effects</li>
+    </ul>
+
+    <p><strong>Project types:</strong></p>
+    <ul>
+      <li>Solo visuals, collaborations, group installations</li>
+    </ul>
+
+    <p style="opacity:.7; margin-top:14px;">
+      Quick snapshot if you're short on time — feel free to explore deeper 💿
+    </p>
+  </div>
+
+  <div class="qo-grip"></div>
+</div>
+
+
+
+  <div id="fullscreenPrompt" class="fullscreen-prompt">
+  Click anywhere to enter fullscreen mode</div>
+
+  <div id="lightbox" class="lightbox hidden">
+    <img id="lightboxImage" src="" alt="">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

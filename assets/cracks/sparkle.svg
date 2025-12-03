@@ -1,0 +1,21 @@
+<svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="square">
+    <!-- Main star -->
+    <path d="M40 10 L40 32" />
+    <path d="M40 48 L40 70" />
+    <path d="M10 40 L32 40" />
+    <path d="M48 40 L70 40" />
+
+    <!-- Diagonals -->
+    <path d="M22 18 L32 30" />
+    <path d="M48 50 L58 62" />
+    <path d="M22 62 L32 50" />
+    <path d="M48 30 L58 18" />
+
+    <!-- Tiny dots around -->
+    <circle cx="16" cy="24" r="1.4" />
+    <circle cx="64" cy="24" r="1.4" />
+    <circle cx="18" cy="60" r="1.4" />
+    <circle cx="62" cy="60" r="1.4" />
+  </g>
+</svg>

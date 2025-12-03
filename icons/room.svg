@@ -1,0 +1,55 @@
+<svg width="96" height="96" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- SHADOW -->
+  <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.28"/>
+  </filter>
+
+  <!-- ROOM CUBE -->
+  <g filter="url(#shadow)">
+    <!-- Back wall -->
+    <rect x="18" y="26" width="60" height="48" rx="6"
+          fill="#e9edf7" stroke="#8aa0c5" stroke-width="3"/>
+
+    <!-- Floor -->
+    <rect x="18" y="62" width="60" height="10" rx="2"
+          fill="#d0d7e8" stroke="#8aa0c5" stroke-width="2"/>
+
+    <!-- Left wall -->
+    <polygon points="18,26 10,34 10,70 18,62"
+             fill="#cdd7ec" stroke="#8aa0c5" stroke-width="2"/>
+
+    <!-- Right wall -->
+    <polygon points="78,26 86,34 86,70 78,62"
+             fill="#cdd7ec" stroke="#8aa0c5" stroke-width="2"/>
+  </g>
+
+  <!-- PROJECTION LIGHT (spotlight beam) -->
+  <polygon points="48,34 34,70 62,70"
+           fill="url(#beam)" opacity="0.55"/>
+
+  <!-- CENTER SCREEN / DISPLAY -->
+  <rect x="36" y="34" width="24" height="18" rx="3"
+        fill="#ffffff" stroke="#7c7c7c" stroke-width="2"/>
+
+  <!-- Screen glow -->
+  <rect x="36" y="34" width="24" height="18" rx="3"
+        fill="url(#glow)" opacity="0.55"/>
+
+  <!-- TOP GLOSS -->
+  <path d="M10 24 Q48 4 86 24 L86 30 Q48 12 10 30 Z"
+        fill="#fff" opacity="0.35"/>
+
+  <!-- GRADIENT DEFINITIONS -->
+  <defs>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#b7c4e0" stop-opacity="0.3"/>
+    </linearGradient>
+
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e6ecf8"/>
+    </linearGradient>
+  </defs>
+</svg>

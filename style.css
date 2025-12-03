@@ -1,0 +1,1219 @@
+/* --------------------------------------------------
+   GLOBAL VARIABLES
+-------------------------------------------------- */
+:root {
+  --accent: #4b7cff;
+  --glass: rgba(255, 255, 255, 0.04);
+  --card: #ffffff;
+  --bg-dark: rgba(0, 0, 0, 0.45);
+  --muted: #6b7280;
+}
+
+
+/* --------------------------------------------------
+   RESET
+-------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #desktop {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  overflow: hidden;
+  background: #000;
+}
+
+body, .window-body, .project-short, .meta-value, .stat-value, .start-btn {
+  font-family: "DM Mono", monospace;
+}
+
+
+/* --------------------------------------------------
+   BACKGROUND
+-------------------------------------------------- */
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.6) blur(6px);
+  z-index: 0;
+}
+
+
+/* --------------------------------------------------
+   DESKTOP AREA
+-------------------------------------------------- */
+.desktop {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+
+/* --------------------------------------------------
+   ICONS
+-------------------------------------------------- */
+.icons {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+.icon {
+  position: absolute;
+  width: 120px;
+  height: 110px;
+  border-radius: 12px;
+  padding: 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  color: #fff;
+  user-select: none;
+  cursor: pointer;
+
+  background: transparent;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.icon:hover {
+  transform: translateY(-6px);
+}
+
+.icon:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+/* .icon-img {
+  font-size: 34px;
+} */
+.icon-img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+
+.icon-label {
+  font-size: 14px;
+  text-align: center;
+  font-family: "Silkscreen", monospace;
+}
+
+
+/* --------------------------------------------------
+   WINDOW SYSTEM (layer)
+-------------------------------------------------- */
+.window-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.window-title {
+  font-family: "DM Mono", monospace;
+  font-weight: 500;
+}
+
+.window-controls {
+  display: flex;
+  gap: 8px;
+}
+
+
+/* --------------------------------------------------
+   TASKBAR
+-------------------------------------------------- */
+.taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  z-index: 50;
+
+  display: grid;
+  grid-template-columns: 12% 68% 20%;
+  padding: 6px 14px;
+
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.task-center {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.taskbar-icon {
+  cursor: pointer;
+}
+
+.taskbar-icon-img {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.start-btn {
+  background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: 10px;
+  padding: .6rem .9rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+.task-right {
+  color: #fff;
+}
+
+
+/* --------------------------------------------------
+   TASKBAR CLOCK
+-------------------------------------------------- */
+#clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
+  color: #fff;
+  font-size: 0.9rem;
+  user-select: none;
+}
+
+#clock-time {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+#clock-date {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+
+/* --------------------------------------------------
+   TYPOGRAPHY HELPERS
+-------------------------------------------------- */
+.muted {
+  color: #fff;
+}
+
+
+/* --------------------------------------------------
+   RESPONSIVE TWEAKS
+-------------------------------------------------- */
+@media (max-width: 900px) {
+  .icon {
+    width: 96px;
+    height: 86px;
+  }
+
+  .window {
+    width: 92%;
+    height: 66%;
+  }
+}
+
+/* =====================================================
+   PROFILE POPUP (Start Menu Panel)
+===================================================== */
+
+.profile-popup {
+  position: absolute;
+  width: 480px;
+  height: 60vh;
+  left: calc(50% - 240px);
+  bottom: 0;
+  transform-origin: bottom;
+  transform: scaleY(0);
+  opacity: 0;
+
+  border-radius: 10px;
+  border: 2px solid #c3c3c3;
+  box-shadow:
+    0 0 0 2px #ffffff inset,
+    0 0 0 4px #8e8e8e inset,
+    0 12px 30px rgba(0,0,0,0.35);
+
+  background: #d9d9d9;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow-y: auto;
+  z-index: 30;
+  pointer-events: auto;
+
+  animation: profilePopIn .35s cubic-bezier(.22,.92,.2,1) forwards;
+}
+
+@keyframes profilePopIn {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+    bottom: 0;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+    bottom: 12vh;
+  }
+}
+
+@keyframes profilePopOut {
+  0% {
+    transform: scaleY(1);
+    opacity: 1;
+    bottom: 12vh;
+  }
+  100% {
+    transform: scaleY(0);
+    opacity: 0;
+    bottom: 0;
+  }
+}
+
+.profile-body {
+  flex: 1;
+  overflow: visible;   /* remove inner scrolling */
+  background: #efefef;
+  color: #000;
+}
+
+.profile-content {
+  display: flex;
+  gap: 20px;
+  padding: 22px;
+  background: #efefef;
+  align-items: center;
+}
+
+.hero-layout {
+  position: relative;
+  width: 100%;           /* let the container breathe */
+  max-width: 320px;      /* controls hero size—adjust as you like */
+  margin-bottom: 22px;
+  flex-shrink: 0;
+}
+
+.hero-layout .hero {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+.hero-layout .sticker {
+  position: absolute;
+  width: 38%;
+  bottom: -14px;
+  right: -14px;
+  transform: rotate(6deg);
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =====================================================
+   MEDIA POPUP
+===================================================== */
+
+.media-popup {
+  position: absolute;
+  width: 80vw;
+  height: 82vh;
+  left: 10vw;
+  top: 9vh;
+  z-index: 60;
+
+  border-radius: 10px;
+  border: 2px solid #c3c3c3;
+  box-shadow:
+    0 0 0 2px #ffffff inset,
+    0 0 0 4px #8e8e8e inset,
+    0 12px 30px rgba(0,0,0,0.35);
+
+  background: #d9d9d9;
+
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+}
+
+.media-body {
+  padding: 24px;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-auto-rows: auto;
+  gap: 22px;
+  justify-items: center;
+
+  background: #efefef;
+}
+
+.media-body div {
+  display: flex;
+  overflow-x: auto;
+}
+
+.media-body img,
+.media-body video {
+  width: 100%;
+  border-radius: 6px;
+  object-fit: contain;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+/* =====================================================
+   CASE STUDY POPUP
+===================================================== */
+
+.case-popup {
+  position: absolute;
+  width: 88vw;
+  height: 88vh;
+  left: 6vw;
+  top: 6vh;
+  z-index: 60;
+
+  border-radius: 10px;
+  border: 2px solid #c3c3c3;
+  box-shadow:
+    0 0 0 2px #ffffff inset,
+    0 0 0 4px #8e8e8e inset,
+    0 12px 30px rgba(0,0,0,0.35);
+
+  background: #d9d9d9;
+
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+}
+
+.case-body {
+  padding: 24px;
+  overflow-y: auto;
+  background: #efefef;
+  color: #000;
+}
+
+.case-popup .window-body {
+  flex-direction: column !important;
+}
+/* =====================================================
+   WINDOW POPUP ANIMATIONS
+   (generic appear/collapse for all windows)
+===================================================== */
+
+@keyframes popupExpand {
+  0% {
+    transform: scale(0);
+    transform-origin: bottom left;
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    transform-origin: bottom left;
+    opacity: 1;
+  }
+}
+
+@keyframes popupCollapse {
+  0% {
+    transform: scale(1);
+    transform-origin: bottom left;
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0);
+    transform-origin: bottom left;
+    opacity: 0;
+  }
+}
+
+.window.active {
+  animation: popupExpand 0.4s cubic-bezier(.22,.92,.2,1) forwards;
+}
+
+.window.closing {
+  animation: popupCollapse 0.4s cubic-bezier(.22,.92,.2,1) forwards;
+}
+
+
+
+/* =====================================================
+   FULLSCREEN PROMPT
+===================================================== */
+
+.fullscreen-prompt {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  z-index: 9999;
+  cursor: pointer;
+  transition: opacity 0.6s ease;
+}
+
+.fullscreen-prompt.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+
+/* =====================================================
+   TIPSSSSSS (bottom-right toast)
+===================================================== */
+
+.tips-bar {
+  position: fixed;
+  bottom: 10vh;
+  right: 1vw;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 18px;
+
+  background: #d9d9d9;
+  border: 2px solid #c3c3c3;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 2px #ffffff inset,
+    0 0 0 4px #8e8e8e inset,
+    0 12px 30px rgba(0,0,0,0.35);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.9rem;
+
+  opacity: 0.15;
+  transition: opacity .25s;
+  z-index: 10;
+}
+
+.tips-bar:hover {
+  opacity: 1;
+}
+
+.tip-arrow {
+  font-family: "Silkscreen", sans-serif;
+  font-size: 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.tip-text {
+  font-family: "DM Mono", monospace;
+}
+
+
+/* =====================================================
+   RESPONSIVE TWEAKS (small screens)
+===================================================== */
+
+@media (max-width: 900px) {
+  .icon {
+    width: 96px;
+    height: 86px;
+  }
+
+  .window {
+    width: 92%;
+    height: 70%;
+    left: 4% !important;
+    right: 4% !important;
+  }
+
+  .profile-popup {
+    width: 92%;
+    left: 4%;
+  }
+}
+/* =====================================================
+   PROJECT WINDOWS — BASE STYLE
+===================================================== */
+
+.window {
+  position: absolute;
+  min-width: 260px;
+  background: #eeeae2;
+  border-radius: 10px;
+  border: 2px solid #03255f;
+  box-shadow:
+    0 0 0 2px #ffffff inset,
+    0 0 0 4px #8e8e8e inset,
+    0 12px 30px rgba(0,0,0,0.35);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  pointer-events: auto;
+
+  resize: both;
+}
+
+/* title bar */
+
+.window-bar {
+  background: #03255f;
+  border-bottom: 2px solid #031635;
+  height: 40px;
+  padding: 0 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: grab;
+
+  font-family: "MS Sans Serif", Tahoma, Verdana, sans-serif;
+  color: #fff;
+  font-size: 15px;
+}
+
+.window-controls button {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  border: 2px solid #7a7a7a;
+  background: #cfcfcf;
+  color: #111;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s ease, filter .2s ease;
+}
+
+.window-controls button:hover {
+  background: #eaeaea;
+  filter: brightness(1.1);
+}
+
+/* window body */
+
+.window-body {
+  background: #f7f4ee;
+  padding: 16px 20px;
+  padding-bottom: 25px;
+  font-family: "Inter", system-ui;
+  color: #141414;
+  text-shadow: none;
+  line-height: 1.5;
+  word-break: break-word;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.window-body p {
+  color: #222 !important;
+}
+
+.window-body img,
+.window-body video {
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+}
+
+.resize-grip {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  bottom: 6px;
+  right: 6px;
+  background: url('icons/resize.svg') no-repeat center/contain;
+  cursor: nwse-resize;
+  opacity: 0.7;
+}
+
+.window.resizing {
+  user-select: none;
+  pointer-events: all !important;
+}
+
+
+/* =====================================================
+   PROJECT META SECTION (top of left box)
+===================================================== */
+
+.project-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-short {
+  font-size: 0.9rem;
+  color: #111;
+}
+
+/* OS-style meta grid */
+
+.meta-grid {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #c3c3c3;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.8rem;
+  margin-bottom: 14px;
+  flex-direction: column;
+}
+
+.meta-label {
+  font-family: "Silkscreen", monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.68rem;
+  color: #444;
+}
+
+.meta-value {
+  flex: 1;
+  margin-left: 26px;
+  margin-top: 3px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #111;
+  text-align: right;
+  line-height: 1.35;
+}
+
+.meta-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 120px;
+}
+
+.meta-icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.85;
+}
+
+/* =====================================================
+   STATS TOGGLE BUTTON
+===================================================== */
+
+.stats-toggle {
+  margin-top: 14px;
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid #b7b7b7;
+  background: #dcdcdc;
+  padding: 6px 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  font-size: 0.8rem;
+  color: #111;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.stats-toggle:hover {
+  background: #e6e6e6;
+}
+
+.stats-arrow {
+  transition: transform 0.25s ease;
+  font-size: 0.85rem;
+}
+
+.stats-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+/* =====================================================
+   STATS PANEL (collapsible)
+===================================================== */
+
+.stats-panel {
+  margin-top: 8px;
+  border-radius: 6px;
+  border: 1px solid #c3c3c3;
+  background: #f7f7f7;
+
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  padding: 0 10px;
+
+  transition:
+    max-height 0.28s ease,
+    opacity 0.28s ease,
+    padding 0.28s ease;
+}
+
+.stats-panel.open {
+  max-height: 260px;
+  opacity: 1;
+  padding: 10px;
+}
+
+/* =====================================================
+   STATS ROWS (with tiny animation)
+===================================================== */
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  opacity: 0;
+  transform: translateY(4px);
+  animation: statPop .35s ease forwards;
+}
+
+.stat-row:nth-child(1) { animation-delay: .05s; }
+.stat-row:nth-child(2) { animation-delay: .10s; }
+.stat-row:nth-child(3) { animation-delay: .15s; }
+.stat-row:nth-child(4) { animation-delay: .20s; }
+.stat-row:nth-child(5) { animation-delay: .25s; }
+
+@keyframes statPop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(.96);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.stat-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 10px;
+  opacity: .85;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.stat-row:hover .stat-icon {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.stat-label {
+  font-family: "Silkscreen", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  width: 120px;
+  color: #333;
+}
+
+.stat-value {
+  flex: 1;
+  text-align: right;
+  font-family: Menlo, Monaco, "Courier New", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+/* ===========================================
+   CRACK EFFECTS (SMALL + BIG)
+=========================================== */
+
+.bg-crack {
+  position: absolute;
+  width: 180px;
+  height: auto;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1);
+  z-index: 5;
+  transition:
+    opacity 1s ease-out,
+    transform 1s ease-out;
+}
+
+.bg-crack.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.bg-crack.fade {
+  opacity: 0;
+  transform: scale(1.15);
+}
+
+.bg-crack.big{
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  left: 0;
+  top: 0;
+  transform: scale(1);
+}
+
+
+/* ===========================================
+   SPARK TRAIL
+=========================================== */
+.spark {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  opacity: 0.8;
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  z-index: 4;
+}
+
+/* ===========================================
+   FLASH (BIG CRACK ONLY)
+=========================================== */
+.screen-flicker {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.35);
+  pointer-events: none;
+  z-index: 9999;
+  animation: flickerFlash 0.18s ease-out forwards;
+}
+
+@keyframes flickerFlash {
+  0% { opacity: 0; }
+  40% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+.icon.shaking {
+  animation: microShake 0.1s infinite linear;
+}
+
+@keyframes microShake {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(1px, -1px); }
+  100% { transform: translate(0,0); }
+}
+
+#characterContainer {
+  position: absolute;
+  bottom: -1vh;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 40vw;
+  max-width: 550px;
+  height: auto;
+
+  pointer-events: none;
+}
+
+#characterSprite {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0px 58px 60px rgba(0, 0, 0, 0.95));
+}
+
+#clickFX {
+  position: absolute;
+  left: 50%;
+  bottom: 32vh;
+  transform: translateX(-50%) scale(0.6);
+  opacity: 0;
+  width: 120px;
+  pointer-events: none;
+}
+
+#clickFX img {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.click-pop {
+  animation: clickPopUp 0.55s ease-out forwards;
+}
+
+@keyframes clickPopUp {
+  0% { transform: translateX(-50%) translateY(20px) scale(0.3); opacity: 0; }
+  40% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(-22px) scale(0.6); opacity: 0; }
+}
+
+/* -------------------------------
+   LIGHTBOX (Image Zoom Viewer)
+--------------------------------*/
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999; /* above everything */
+  backdrop-filter: blur(4px);
+  transition: opacity .25s ease;
+}
+
+.lightbox.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: 8px;
+  image-rendering: pixelated;
+  box-shadow: 0 0 24px rgba(0,0,0,0.8);
+  transform: scale(0.95);
+  transition: transform .15s ease;
+  cursor: zoom-in;
+  transform: center center;
+}
+
+.lightbox:not(.hidden) img {
+  transform: scale(1);
+}
+/*================================================
+================================================/*
+/* Trial Gallery */
+.trial-wrapper {
+  margin-top: 24px;
+}
+
+.trial-title {
+  font-size: 1rem;
+  opacity: 0.8;
+  margin-bottom: 10px;
+}
+
+.trial-scroller {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scroll-behavior: smooth;
+}
+
+.trial-img {
+  height: 160px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  image-rendering: pixelated;
+  cursor: zoom-in;
+}
+
+/* ================================
+   QUICK OVERVIEW POPUP
+================================ */
+
+.quick-overview {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 32vw;
+  max-width: 460px;
+  background: #eeeae2;
+  border-radius: 10px;
+  border: 2px solid #03255f;
+  box-shadow:
+    0 0 0 2px #ffffff inset,
+    0 0 0 4px #8e8e8e inset,
+    0 12px 30px rgba(0,0,0,0.35);
+  overflow: hidden;
+  z-index: 99999;
+  opacity: 1;
+  pointer-events: auto;
+  font-family: "DM Mono", monospace;
+}
+
+.quick-overview.hidden {
+  display: none;
+}
+
+/* Title bar */
+.qo-bar {
+  background: #03255f;
+  border-bottom: 2px solid #031635;
+  height: 38px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  cursor: grab;
+}
+
+.qo-title {
+  font-size: 15px;
+}
+
+.qo-close {
+  background: #cfcfcf;
+  border: 2px solid #7a7a7a;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.qo-close:hover {
+  background: #eaeaea;
+}
+
+.qo-body {
+  background: #f7f4ee;
+  padding: 16px 20px;
+  font-size: 14px;
+  color: #141414;
+}
+
+.qo-body ul {
+  margin-left: 18px;
+  margin-bottom: 12px;
+}
+
+/* resize grip (optional — remove if not needed) */
+.qo-grip {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  bottom: 6px;
+  right: 6px;
+  background: url("icons/resize.svg") no-repeat center/contain;
+  cursor: nwse-resize;
+  opacity: .6;
+}
+
+.video-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999999;
+}
+
+.video-modal-inner {
+  background: #000;
+  padding: 10px;
+  border-radius: 8px;
+  position: relative;
+}
+
+.video-modal-inner video,
+.video-modal-inner iframe {
+  width: 75vw;
+  max-width: 1100px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.video-close {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: white;
+  border: 2px solid #666;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.media-thumb {
+  position: relative;
+  cursor: pointer;
+  display: block;
+}
+
+.media-thumb-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;         /* FIX 1 — was flex, changed to block */
+  overflow: hidden;       /* FIX 2 — ensures images don't spill */
+}
+
+.media-thumb-wrapper img {
+  width: 100%;
+  height: 100%;           /* FIX 3 — fill the wrapper height */
+  object-fit: cover;       /* FIX 4 — keep thumbnail nice */
+  display: block;
+  border-radius: 8px;
+}
+
+.media-thumb-wrapper::after {
+  content: "▶";
+  position: absolute;
+  font-size: 42px;
+  color: white;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.media-thumb-wrapper:hover img {
+  filter: brightness(0.85);
+}
+
+.media-thumb-wrapper:hover::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.1);
+}
